@@ -34,11 +34,6 @@ All content is sample data written into the Java code and JSP pages. There is no
 
 ## How it works
 
-```
-Browser  -->  Tomcat 9  -->  Servlet (Java)  -->  JSP page  -->  HTML
-              port 8080      prepares data        displays it
-```
-
 | Part | Technology |
 |---|---|
 | Language | Java 21 |
