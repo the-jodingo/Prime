@@ -4,6 +4,8 @@ A Java web app that recreates the look of a video streaming site. It is packaged
 
 This is a learning project for practicing Java builds and deployment. It is not affiliated with Amazon, and it has no real accounts, payments, or video catalog.
 
+![Animated architecture diagram: Prime: Video Streaming Clone](docs/images/architecture.svg)
+
 ## Contents
 
 - [What the app does](#what-the-app-does)

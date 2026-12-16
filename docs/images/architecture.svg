@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1071 452" width="1071" height="452" role="img" aria-labelledby="t d" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title id="t">Prime: Video Streaming Clone</title><desc id="d">Java 21 servlets and JSP, built and run with a multi-stage Dockerfile (educational clone). Flow: Source code to Maven stage (COPY); Maven stage to Runtime image (WAR); Runtime image to Container: Tomcat 9, non-root user (docker run); Health check to Container: Tomcat 9, non-root user (curl); Viewer to 6 servlets (HTTP :8080); 6 servlets to Sample data; Sample data to JSP pages; JSP pages to Viewer (HTML page)</desc>
+<style>
+.f{stroke-dasharray:7 6;animation:f 1s linear infinite}@keyframes f{to{stroke-dashoffset:-13}}
+.h{opacity:0;animation:h var(--T) ease-in-out infinite}@keyframes h{0%,9%,100%{opacity:0}4%{opacity:.55}}
+.s{animation:s 7s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes s{to{transform:rotate(360deg)}}
+.r{animation:r 5s ease-in-out infinite}@keyframes r{0%,100%{opacity:.15}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.f,.h,.s,.r{animation:none}.d{display:none}}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4B5563"/></marker></defs>
+<rect width="1071" height="452" rx="16" fill="#fff"/><rect x=".5" y=".5" width="1070" height="451" rx="16" fill="none" stroke="#E5E7EB"/>
+<text x="36" y="42" font-size="23" font-weight="700" fill="#111827">Prime: Video Streaming Clone</text><text x="36" y="64" font-size="13.5" fill="#4B5563">Java 21 servlets and JSP, built and run with a multi-stage Dockerfile (educational clone)</text>
+<rect x="299.0" y="92.0" width="472.0" height="113.0" rx="14" fill="#DBEAFE" fill-opacity="0.5" stroke="#2563EB" stroke-width="1.5"/><text x="315.0" y="113.0" font-size="13" font-weight="700" fill="#2563EB">docker build (multi-stage)</text>
+<rect x="299.0" y="275.0" width="732.0" height="113.0" rx="14" fill="#FFEDD5" fill-opacity="0.5" stroke="#EA580C" stroke-width="1.5"/><text x="315.0" y="296.0" font-size="13" font-weight="700" fill="#EA580C">Container: Tomcat 9, non-root user</text>
+<path d="M234.0 157.0L316.0 157.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M494.0 157.0L576.0 157.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M665.0 190.0L665.0 275.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M925.0 190.0L925.0 275.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M234.0 340.0L316.0 340.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M494.0 340.0L576.0 340.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M754.0 340.0L836.0 340.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<path d="M925.0 373.0L925.0 406.0Q925.0 416.0 915.0 416.0L155.0 416.0Q145.0 416.0 145.0 406.0L145.0 373.0" fill="none" stroke="#4B5563" stroke-width="1.8" marker-end="url(#a)" class="f"/>
+<circle class="d" r="4.5" fill="#4B5563" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.00s" repeatCount="indefinite" path="M234.0 157.0L316.0 157.0"/></circle>
+<circle class="d" r="4.5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.37s" repeatCount="indefinite" path="M494.0 157.0L576.0 157.0"/></circle>
+<circle class="d" r="4.5" fill="#2563EB" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.74s" repeatCount="indefinite" path="M665.0 190.0L665.0 275.0"/></circle>
+<circle class="d" r="4.5" fill="#0F766E" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-1.11s" repeatCount="indefinite" path="M925.0 190.0L925.0 275.0"/></circle>
+<circle class="d" r="4.5" fill="#16A34A" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.08s" repeatCount="indefinite" path="M234.0 340.0L316.0 340.0"/></circle>
+<circle class="d" r="4.5" fill="#EA580C" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.45s" repeatCount="indefinite" path="M494.0 340.0L576.0 340.0"/></circle>
+<circle class="d" r="4.5" fill="#B45309" stroke="#fff" stroke-width="1.2"><animateMotion dur="1.40s" begin="-0.82s" repeatCount="indefinite" path="M754.0 340.0L836.0 340.0"/></circle>
+<circle class="d" r="4.5" fill="#EA580C" stroke="#fff" stroke-width="1.2"><animateMotion dur="7.87s" begin="-2.59s" repeatCount="indefinite" path="M925.0 373.0L925.0 406.0Q925.0 416.0 915.0 416.0L155.0 416.0Q145.0 416.0 145.0 406.0L145.0 373.0"/></circle>
+<rect class="h" style="--T:6.4s;animation-delay:0.00s" x="51" y="119" width="188" height="76" rx="15" fill="none" stroke="#4B5563" stroke-width="5"/>
+<rect x="56" y="124" width="178" height="66" rx="11" fill="#fff"/><rect x="56" y="124" width="178" height="66" rx="11" fill="#F3F4F6" stroke="#4B5563" stroke-width="1.5"/>
+<rect x="65" y="141" width="32" height="32" rx="8" fill="#4B5563"/><g transform="translate(70.5 146.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.500"/><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="8" r="2.500"/><path d="M6 7.500v9M18 10.500c0 4-6 3-11 6"/></g></g>
+<text x="105" y="154" font-size="14.5" font-weight="650" fill="#111827">Source code</text><text x="105" y="171" font-size="11.5" fill="#374151">GitHub repo</text>
+<rect class="h" style="--T:6.4s;animation-delay:0.80s" x="311" y="119" width="188" height="76" rx="15" fill="none" stroke="#2563EB" stroke-width="5"/>
+<rect x="316" y="124" width="178" height="66" rx="11" fill="#fff"/><rect x="316" y="124" width="178" height="66" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="325" y="141" width="32" height="32" rx="8" fill="#2563EB"/><g transform="translate(330.5 146.5) scale(.875)"><g class="s" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.200"/><path d="M12 2.500v3.500M12 18v3.500M2.500 12H6M18 12h3.500M5.300 5.300l2.500 2.500M16.200 16.200l2.500 2.500M5.300 18.700l2.500-2.500M16.200 7.800l2.500-2.500"/></g></g>
+<text x="365" y="154" font-size="14.5" font-weight="650" fill="#111827">Maven stage</text><text x="365" y="171" font-size="11.5" fill="#374151">package WAR</text>
+<rect class="h" style="--T:6.4s;animation-delay:1.60s" x="571" y="119" width="188" height="76" rx="15" fill="none" stroke="#2563EB" stroke-width="5"/>
+<rect x="576" y="124" width="178" height="66" rx="11" fill="#fff"/><rect x="576" y="124" width="178" height="66" rx="11" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
+<rect x="585" y="141" width="32" height="32" rx="8" fill="#2563EB"/><g transform="translate(590.5 146.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="1.500"/><path d="M7 9v6M12 9v6M17 9v6"/></g></g>
+<text x="625" y="154" font-size="14.5" font-weight="650" fill="#111827">Runtime image</text><text x="625" y="171" font-size="11.5" fill="#374151">Tomcat + WAR</text>
+<rect class="h" style="--T:6.4s;animation-delay:2.40s" x="831" y="119" width="188" height="76" rx="15" fill="none" stroke="#0F766E" stroke-width="5"/>
+<rect x="836" y="124" width="178" height="66" rx="11" fill="#fff"/><rect x="836" y="124" width="178" height="66" rx="11" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.5"/>
+<rect x="845" y="141" width="32" height="32" rx="8" fill="#0F766E"/><g transform="translate(850.5 146.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.500l2.800 2.800L16.500 9"/></g></g>
+<text x="885" y="154" font-size="14.5" font-weight="650" fill="#111827">Health check</text><text x="885" y="171" font-size="11.5" fill="#374151">GET / every 30s</text>
+<rect class="h" style="--T:6.4s;animation-delay:3.20s" x="51" y="302.0" width="188" height="76" rx="15" fill="none" stroke="#16A34A" stroke-width="5"/>
+<rect x="56" y="307.0" width="178" height="66" rx="11" fill="#fff"/><rect x="56" y="307.0" width="178" height="66" rx="11" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+<rect x="65" y="324.0" width="32" height="32" rx="8" fill="#16A34A"/><g transform="translate(70.5 329.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.3.8 3.5 2.700 3.500 5.500"/></g></g>
+<text x="105" y="337.0" font-size="14.5" font-weight="650" fill="#111827">Viewer</text><text x="105" y="354.0" font-size="11.5" fill="#374151">browser</text>
+<rect class="h" style="--T:6.4s;animation-delay:4.00s" x="311" y="302.0" width="188" height="76" rx="15" fill="none" stroke="#EA580C" stroke-width="5"/>
+<rect x="316" y="307.0" width="178" height="66" rx="11" fill="#fff"/><rect x="316" y="307.0" width="178" height="66" rx="11" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="325" y="324.0" width="32" height="32" rx="8" fill="#EA580C"/><g transform="translate(330.5 329.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.500 4.500l-3 15"/></g></g>
+<text x="365" y="337.0" font-size="14.5" font-weight="650" fill="#111827">6 servlets</text><text x="365" y="354.0" font-size="11.5" fill="#374151">/home, /watch ...</text>
+<rect class="h" style="--T:6.4s;animation-delay:4.80s" x="571" y="302.0" width="188" height="76" rx="15" fill="none" stroke="#B45309" stroke-width="5"/>
+<rect x="576" y="307.0" width="178" height="66" rx="11" fill="#fff"/><rect x="576" y="307.0" width="178" height="66" rx="11" fill="#FEF9C3" stroke="#B45309" stroke-width="1.5"/>
+<rect x="585" y="324.0" width="32" height="32" rx="8" fill="#B45309"/><g transform="translate(590.5 329.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5zM3 12.500l9 5 9-5M3 17l9 5 9-5"/></g></g>
+<text x="625" y="337.0" font-size="14.5" font-weight="650" fill="#111827">Sample data</text><text x="625" y="354.0" font-size="11.5" fill="#374151">in Java code</text>
+<rect class="h" style="--T:6.4s;animation-delay:5.60s" x="831" y="302.0" width="188" height="76" rx="15" fill="none" stroke="#EA580C" stroke-width="5"/>
+<rect x="836" y="307.0" width="178" height="66" rx="11" fill="#fff"/><rect x="836" y="307.0" width="178" height="66" rx="11" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5"/>
+<rect x="845" y="324.0" width="32" height="32" rx="8" fill="#EA580C"/><g transform="translate(850.5 329.5) scale(.875)"><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.500h8l5 5v14H6zM14 2.500v5h5M9 13h7M9 17h7"/></g></g>
+<text x="885" y="337.0" font-size="14.5" font-weight="650" fill="#111827">JSP pages</text><text x="885" y="354.0" font-size="11.5" fill="#374151">render HTML</text>
+<rect x="253.4" y="148.0" width="43.3" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="275.0" y="161.0" font-size="11.5" text-anchor="middle" fill="#1F2937">COPY</text>
+<rect x="516.2" y="148.0" width="37.5" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="535.0" y="161.0" font-size="11.5" text-anchor="middle" fill="#1F2937">WAR</text>
+<rect x="628.3" y="223.5" width="73.4" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="665.0" y="236.5" font-size="11.5" text-anchor="middle" fill="#1F2937">docker run</text>
+<rect x="907.6" y="223.5" width="34.8" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="925.0" y="236.5" font-size="11.5" text-anchor="middle" fill="#1F2937">curl</text>
+<rect x="237.0" y="331.0" width="75.9" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="275.0" y="344.0" font-size="11.5" text-anchor="middle" fill="#1F2937">HTTP :8080</text>
+<rect x="497.7" y="407.0" width="74.6" height="18" rx="9" fill="#fff" stroke="#D1D5DB"/><text x="535.0" y="420.0" font-size="11.5" text-anchor="middle" fill="#1F2937">HTML page</text>
+</svg>
