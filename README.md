@@ -183,8 +183,6 @@ Every line should start with `200`.
 
 ## Known issues
 
-- **Security:** search text is displayed without escaping, which allows cross-site scripting (XSS). Fix this in `views/search.jsp` and `partials/header.jsp` before making the app public.
-- **Details page cuts off partway:** the star rating in `views/details.jsp` compares a whole number with the text `8.5`, which causes a server error.
 - **Video doesn't play:** the sample video's host returned `403 Forbidden` when tested.
 - **Empty Home rows:** the Movies and TV Shows rows have no content yet.
 - **No automation:** the `Jenkinsfile` is empty and there are no automated tests.
