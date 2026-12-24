@@ -22,7 +22,7 @@
                             Search Prime Video
                         </c:when>
                         <c:otherwise>
-                            Search Results for "${query}"
+                            Search Results for "<c:out value="${query}"/>"
                         </c:otherwise>
                     </c:choose>
                 </h1>

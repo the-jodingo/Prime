@@ -38,7 +38,7 @@
                            name="q"
                            placeholder="Search Prime Video"
                            class="search-input"
-                           value="${param.q != null ? param.q : ''}">
+                           value="<c:out value='${param.q}'/>">
                     <button type="submit" class="search-button">
                         <i class="fas fa-search"></i>
                     </button>
