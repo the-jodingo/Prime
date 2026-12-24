@@ -65,7 +65,7 @@
                         <i class="fas fa-play"></i>
                         Continue Watching
                     </button>
-                    <button class="btn btn-secondary watchlist-btn" data-id="${video.id}">
+                    <button class="btn btn-secondary watchlist-btn" data-id="<c:out value='${video.id}'/>">
                         <i class="far fa-bookmark"></i>
                         Add to Watchlist
                     </button>

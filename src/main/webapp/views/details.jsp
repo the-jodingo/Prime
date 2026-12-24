@@ -42,11 +42,11 @@
                 </div>
                 <p class="details-description">${movie.description}</p>
                 <div class="details-actions">
-                    <a href="watch?id=${movie.id}" class="btn btn-primary">
+                    <a href="watch?id=<c:out value='${movie.id}'/>" class="btn btn-primary">
                         <i class="fas fa-play"></i>
                         <span>Watch Now</span>
                     </a>
-                    <button class="btn btn-secondary watchlist-btn" data-id="${movie.id}">
+                    <button class="btn btn-secondary watchlist-btn" data-id="<c:out value='${movie.id}'/>">
                         <i class="far fa-bookmark"></i>
                         <span>Add to Watchlist</span>
                     </button>
