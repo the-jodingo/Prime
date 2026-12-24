@@ -159,14 +159,16 @@
                 <h2 class="section-title">Reviews & Ratings</h2>
             </div>
             <div class="reviews-container">
+                <%-- "+ 0" turns the text "8.5" into a number, so it can be compared with the star number. --%>
+                <c:set var="score" value="${movie.rating.split('/')[0] + 0}"/>
                 <div class="overall-rating">
                     <div class="rating-score">
-                        <span class="score">${movie.rating.split('/')[0]}</span>
+                        <span class="score">${score}</span>
                         <span class="out-of">/10</span>
                     </div>
                     <div class="rating-stars">
                         <c:forEach begin="1" end="10" varStatus="loop">
-                            <i class="fas fa-star ${loop.index <= movie.rating.split('/')[0] ? 'active' : ''}"></i>
+                            <i class="fas fa-star ${loop.index <= score ? 'active' : ''}"></i>
                         </c:forEach>
                     </div>
                     <p class="rating-count">Based on 1,234 reviews</p>
