@@ -18,9 +18,9 @@ RUN rm -rf /usr/local/tomcat/webapps/*
 COPY --from=build /app/target/amazon-prime-clone.war /usr/local/tomcat/webapps/ROOT.war
 
 # Create non-root user for security
-RUN groupadd -r tomcat && useradd -r -g tomcat tomcat
+RUN groupadd -r -g 10001 tomcat && useradd -r -u 10001 -g tomcat tomcat
 RUN chown -R tomcat:tomcat /usr/local/tomcat
-USER tomcat
+USER 10001:10001
 
 # Expose Tomcat port
 EXPOSE 8080
