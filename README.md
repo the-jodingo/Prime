@@ -15,6 +15,7 @@ This is a learning project for practicing Java builds and deployment. It is not 
 - [Option A: Docker](#option-a-docker)
 - [Option B: Tomcat 9](#option-b-tomcat-9)
 - [Verify the deployment](#verify-the-deployment)
+- [Build with Jenkins](#build-with-jenkins)
 - [Troubleshooting](#troubleshooting)
 - [Known issues](#known-issues)
 
@@ -46,7 +47,7 @@ All content is sample data written into the Java code and JSP pages. There is no
 ```
 Prime/
 ├── Dockerfile                  Builds the WAR and runs it on Tomcat
-├── Jenkinsfile                 Empty: no pipeline yet
+├── Jenkinsfile                 Builds the WAR and the image, then checks every page
 ├── pom.xml                     Maven dependencies and build settings
 └── src/main/
     ├── java/.../servlets/      One servlet per page
@@ -169,6 +170,13 @@ done
 
 Every line should start with `200`.
 
+## Build with Jenkins
+
+1. Install the Pipeline, Git, Timestamper and Workspace Cleanup plugins. The agent needs Docker.
+2. In **Manage Jenkins > Tools**, add a JDK named `jdk21` and a Maven named `maven3`.
+3. Create a Pipeline job: *Pipeline script from SCM*, Git, this repository's URL, branch `*/master`.
+4. Select **Build Now**. The pipeline builds the WAR and the image, then loads every page once.
+
 ## Troubleshooting
 
 | Problem | Likely cause | Fix |
@@ -185,4 +193,4 @@ Every line should start with `200`.
 
 - **Video doesn't play:** the sample video's host returned `403 Forbidden` when tested.
 - **Empty Home rows:** the Movies and TV Shows rows have no content yet.
-- **No automation:** the `Jenkinsfile` is empty and there are no automated tests.
+- **No unit tests:** the Jenkins pipeline only checks that every page loads completely.
