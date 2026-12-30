@@ -33,7 +33,7 @@ public class SearchServlet extends HttpServlet {
             };
             
             for (int i = 0; i < mockResults.length; i++) {
-                if (mockResults[i][0].toLowerCase().contains(query.toLowerCase())) {
+                if (mockResults[i][0].toLowerCase().contains(query.trim().toLowerCase())) {
                     Map<String, String> result = new HashMap<>();
                     result.put("id", String.valueOf(i + 1));
                     result.put("title", mockResults[i][0]);
