@@ -30,7 +30,7 @@ EXPOSE 8080
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
-  CMD curl -f http://localhost:8080/ || exit 1
+  CMD ["curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/home"]
 
 # Set environment variables
 ENV CATALINA_OPTS="-Xms512m -Xmx1024m -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom"

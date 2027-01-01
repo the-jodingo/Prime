@@ -158,7 +158,7 @@ To stop Tomcat:
 
 ## Verify the deployment
 
-Check `/home`, **not `/`**. The welcome page loads even when the rest of the app is broken. The Docker health check has the same blind spot, so a "healthy" container is not proof that the app works.
+Check `/home`, **not `/`**. The welcome page loads even when the rest of the app is broken. The Docker health check loads `/home` too.
 
 ```bash
 BASE=http://localhost:8080    # Option B: http://localhost:8080/amazon-prime-clone
