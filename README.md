@@ -56,7 +56,7 @@ Prime/
         ├── WEB-INF/web.xml     Maps URLs to servlets
         ├── index.jsp           Welcome page
         ├── views/              Main pages
-        ├── partials/           Shared header and footer
+        ├── partials/           Shared head, header and footer
         └── assets/             CSS and JavaScript
 ```
 
