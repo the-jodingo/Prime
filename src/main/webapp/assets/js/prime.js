@@ -172,11 +172,7 @@ function initVideoPlayer() {
             episodeCards.forEach(c => c.classList.remove('active'));
             card.classList.add('active');
             
-            const episodeNumber = card.querySelector('.episode-number').textContent;
             const episodeTitle = card.querySelector('.episode-title').textContent;
-            
-            // In a real app, you would load the video for this episode
-            console.log(`Loading episode ${episodeNumber}: ${episodeTitle}`);
             
             // Update video info
             if (document.querySelector('.video-title')) {
@@ -246,7 +242,6 @@ function initWatchlist() {
     
     watchlistButtons.forEach(button => {
         button.addEventListener('click', function() {
-            const contentId = this.dataset.id;
             const isInWatchlist = this.classList.contains('added');
             
             // Toggle watchlist state
@@ -259,9 +254,6 @@ function initWatchlist() {
                 this.innerHTML = '<i class="fas fa-bookmark"></i> Added to Watchlist';
                 showNotification('Added to Watchlist');
             }
-            
-            // In a real app, you would make an API call here
-            console.log(`${isInWatchlist ? 'Removed from' : 'Added to'} watchlist: ${contentId}`);
         });
     });
 }
@@ -296,7 +288,6 @@ function initRatings() {
     ratingStars.forEach(star => {
         star.addEventListener('click', function() {
             const rating = this.dataset.rating;
-            const contentId = this.closest('[data-content-id]')?.dataset.contentId;
             
             // Set active state
             ratingStars.forEach(s => {
@@ -308,7 +299,6 @@ function initRatings() {
             });
             
             showNotification(`Rated ${rating} out of 5 stars`);
-            console.log(`Rated content ${contentId}: ${rating} stars`);
         });
         
         star.addEventListener('mouseenter', function() {
