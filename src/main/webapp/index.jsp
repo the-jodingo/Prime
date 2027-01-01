@@ -4,6 +4,7 @@
 <head>
     <%@ include file="/partials/head.jsp" %>
     <title>Prime Video - Welcome</title>
+    <noscript><meta http-equiv="refresh" content="0;url=home"></noscript>
 </head>
 <body>
     <div class="loading-screen">
