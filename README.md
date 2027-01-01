@@ -192,5 +192,4 @@ Every line should start with `200`.
 ## Known issues
 
 - **Video doesn't play:** the sample video's host returned `403 Forbidden` when tested.
-- **Empty Home rows:** the Movies and TV Shows rows have no content yet.
 - **No unit tests:** the Jenkins pipeline only checks that every page loads completely.

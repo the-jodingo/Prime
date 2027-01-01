@@ -42,96 +42,43 @@
             </div>
         </section>
 
-        <!-- Continue Watching -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">Continue Watching</h2>
-                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="carousel">
-                <div class="carousel-container">
-                    <div class="carousel-item">
-                        <div class="content-card">
-                            <div class="content-badge">Continue</div>
-                            <img src="https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&auto=format&fit=crop" 
-                                 alt="The Rings of Power" class="content-image">
-                            <div class="content-overlay">
-                                <div class="progress-container">
-                                    <div class="progress-bar" style="width: 68%"></div>
-                                </div>
-                            </div>
-                            <div class="content-info">
-                                <h3 class="content-title">The Rings of Power</h3>
-                                <div class="content-meta">
-                                    <span>S1 • E5</span>
-                                    <span class="content-rating">
-                                        <i class="fas fa-star"></i>
-                                        8.5
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- More continue watching items -->
+        <c:forEach var="category" items="${categories}">
+            <section class="content-section">
+                <div class="section-header">
+                    <h2 class="section-title">${category.name}</h2>
+                    <a href="browse" class="see-all">Browse All <i class="fas fa-chevron-right"></i></a>
                 </div>
-            </div>
-        </section>
-
-        <!-- Prime Originals -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">Prime Original</h2>
-                <a href="browse" class="see-all">Browse All <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="carousel">
-                <div class="carousel-container">
-                    <!-- Originals will be loaded here -->
-                    <div class="carousel-item">
-                        <div class="content-card">
-                            <div class="content-badge">New</div>
-                            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop" 
-                                 alt="The Boys" class="content-image">
-                            <div class="content-info">
-                                <h3 class="content-title">The Boys</h3>
-                                <div class="content-meta">
-                                    <span>2019 • 3 Seasons</span>
-                                    <span class="content-rating">
-                                        <i class="fas fa-star"></i>
-                                        8.7
-                                    </span>
+                <div class="carousel">
+                    <div class="carousel-container">
+                        <c:forEach var="item" items="${category.items}">
+                            <div class="carousel-item">
+                                <div class="content-card">
+                                    <img src="<c:out value='${item.imageUrl}'/>" alt="<c:out value='${item.title}'/>" class="content-image">
+                                    <c:if test="${not empty item.progress}">
+                                        <div class="content-badge">Continue</div>
+                                        <div class="content-overlay">
+                                            <div class="progress-container">
+                                                <div class="progress-bar" style="width: ${item.progress}"></div>
+                                            </div>
+                                        </div>
+                                    </c:if>
+                                    <div class="content-info">
+                                        <h3 class="content-title">${item.title}</h3>
+                                        <div class="content-meta">
+                                            <span>${empty item.episode ? item.year : item.episode}</span>
+                                            <span class="content-rating">
+                                                <i class="fas fa-star"></i>
+                                                ${item.rating}
+                                            </span>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </c:forEach>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Movies Section -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">Movies</h2>
-                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="carousel">
-                <div class="carousel-container">
-                    <!-- Movie items -->
-                </div>
-            </div>
-        </section>
-
-        <!-- TV Shows -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">TV Shows</h2>
-                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
-            </div>
-            <div class="carousel">
-                <div class="carousel-container">
-                    <!-- TV Show items -->
-                </div>
-            </div>
-        </section>
+            </section>
+        </c:forEach>
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
