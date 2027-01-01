@@ -26,41 +26,12 @@ public class HomeServlet extends HttpServlet {
         // Prepare categories data for home page
         List<Map<String, Object>> categories = new ArrayList<>();
         
-        // Prime Originals
-        Map<String, Object> originals = new HashMap<>();
-        originals.put("name", "Prime Originals");
-        originals.put("items", getOriginals());
-        categories.add(originals);
-        
-        // Continue Watching
-        Map<String, Object> continueWatching = new HashMap<>();
-        continueWatching.put("name", "Continue Watching");
-        continueWatching.put("items", getContinueWatching());
-        categories.add(continueWatching);
-        
-        // Movies
-        Map<String, Object> movies = new HashMap<>();
-        movies.put("name", "Movies");
-        movies.put("items", getMovies());
-        categories.add(movies);
-        
-        // TV Shows
-        Map<String, Object> tvShows = new HashMap<>();
-        tvShows.put("name", "TV Shows");
-        tvShows.put("items", getTVShows());
-        categories.add(tvShows);
-        
-        // Trending Now
-        Map<String, Object> trending = new HashMap<>();
-        trending.put("name", "Trending Now");
-        trending.put("items", getTrending());
-        categories.add(trending);
-        
-        // Recently Added
-        Map<String, Object> recentlyAdded = new HashMap<>();
-        recentlyAdded.put("name", "Recently Added");
-        recentlyAdded.put("items", getRecentlyAdded());
-        categories.add(recentlyAdded);
+        categories.add(Map.of("name", "Prime Originals", "items", getOriginals()));
+        categories.add(Map.of("name", "Continue Watching", "items", getContinueWatching()));
+        categories.add(Map.of("name", "Movies", "items", getMovies()));
+        categories.add(Map.of("name", "TV Shows", "items", getTVShows()));
+        categories.add(Map.of("name", "Trending Now", "items", getTrending()));
+        categories.add(Map.of("name", "Recently Added", "items", getRecentlyAdded()));
         
         request.setAttribute("categories", categories);
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
