@@ -246,6 +246,7 @@ function initSearch() {
         const clearBtn = document.createElement('button');
         clearBtn.type = 'button';
         clearBtn.className = 'search-clear';
+        clearBtn.setAttribute('aria-label', 'Clear the search');
         clearBtn.innerHTML = '<i class="fas fa-times"></i>';
         clearBtn.style.display = 'none';
         

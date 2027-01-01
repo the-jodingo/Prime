@@ -37,17 +37,18 @@
                     <input type="text"
                            name="q"
                            placeholder="Search Prime Video"
+                           aria-label="Search Prime Video"
                            class="search-input"
                            value="<c:out value='${param.q}'/>">
-                    <button type="submit" class="search-button">
+                    <button type="submit" class="search-button" aria-label="Search">
                         <i class="fas fa-search"></i>
                     </button>
                 </div>
             </form>
 
             <div class="nav-icons">
-                <a href="#" class="nav-icon"><i class="fas fa-bell"></i></a>
-                <a href="#" class="nav-icon"><i class="fas fa-gift"></i></a>
+                <a href="#" class="nav-icon" aria-label="Notifications"><i class="fas fa-bell"></i></a>
+                <a href="#" class="nav-icon" aria-label="Offers"><i class="fas fa-gift"></i></a>
 
                 <div class="profile-dropdown">
                     <button class="profile-btn">
@@ -85,7 +86,7 @@
             </div>
         </div>
 
-        <button class="mobile-menu-btn">
+        <button class="mobile-menu-btn" aria-label="Open the menu">
             <i class="fas fa-bars"></i>
         </button>
     </nav>
@@ -93,7 +94,7 @@
     <div class="mobile-menu">
         <div class="mobile-menu-header">
             <h3>Menu</h3>
-            <button class="close-menu">
+            <button class="close-menu" aria-label="Close the menu">
                 <i class="fas fa-times"></i>
             </button>
         </div>
