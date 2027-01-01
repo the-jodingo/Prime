@@ -128,6 +128,7 @@ a:hover {
 }
 
 .logo-text {
+    white-space: nowrap;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -1187,6 +1188,25 @@ a:hover {
         padding: 1rem;
     }
 
+    /* The menu has the profile link, and the search box takes the space that is left. */
+    .nav-icons {
+        display: none;
+    }
+
+    .nav-right {
+        flex: 1;
+        min-width: 0;
+        margin: 0 1rem;
+    }
+
+    .search-form {
+        flex: 1;
+    }
+
+    .search-container {
+        width: 100%;
+    }
+
     .hero-section {
         padding: 2rem;
         height: 50vh;
@@ -1225,8 +1245,12 @@ a:hover {
 }
 
 @media (max-width: 480px) {
-    .search-container {
-        width: 150px;
+    .logo {
+        font-size: 1rem;
+    }
+
+    .logo i {
+        font-size: 1.5rem;
     }
 
     .hero-buttons {
