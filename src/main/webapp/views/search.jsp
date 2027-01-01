@@ -28,11 +28,14 @@
                 </h1>
                 <p class="search-results-count">
                     <c:choose>
-                        <c:when test="${empty results}">
+                        <c:when test="${empty query}">
                             Enter a search term to find movies and TV shows
                         </c:when>
+                        <c:when test="${empty results}">
+                            No titles match your search
+                        </c:when>
                         <c:otherwise>
-                            Found ${results.size()} results
+                            Found ${results.size()} ${results.size() == 1 ? 'result' : 'results'}
                         </c:otherwise>
                     </c:choose>
                 </p>
