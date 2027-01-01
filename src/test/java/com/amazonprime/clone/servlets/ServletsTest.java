@@ -1,7 +1,8 @@
 package com.amazonprime.clone.servlets;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.File;
 import java.lang.reflect.Method;
@@ -14,9 +15,9 @@ import javax.servlet.RequestDispatcher;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
-public class ServletsTest {
+class ServletsTest {
 
     private final Map<String, Object> attributes = new HashMap<>();
     private String view;
@@ -40,34 +41,34 @@ public class ServletsTest {
     }
 
     @Test
-    public void everyServletForwardsToAPageThatExists() throws Exception {
+    void everyServletForwardsToAPageThatExists() throws Exception {
         for (HttpServlet servlet : List.of(new HomeServlet(), new BrowseServlet(), new DetailsServlet(),
                 new ProfileServlet(), new SearchServlet(), new WatchServlet())) {
             get(servlet, Map.of());
-            assertTrue(view + " is missing", new File("src/main/webapp" + view).isFile());
+            assertTrue(new File("src/main/webapp" + view).isFile(), view + " is missing");
         }
     }
 
     @Test
-    public void searchIgnoresCase() throws Exception {
+    void searchIgnoresCase() throws Exception {
         get(new SearchServlet(), Map.of("q", "REACHER"));
         assertEquals(1, ((Collection<?>) attributes.get("results")).size());
     }
 
     @Test
-    public void searchIgnoresSpacesAroundTheQuery() throws Exception {
+    void searchIgnoresSpacesAroundTheQuery() throws Exception {
         get(new SearchServlet(), Map.of("q", " reacher "));
         assertEquals(1, ((Collection<?>) attributes.get("results")).size());
     }
 
     @Test
-    public void blankSearchFindsNothing() throws Exception {
+    void blankSearchFindsNothing() throws Exception {
         get(new SearchServlet(), Map.of("q", "  "));
         assertEquals(0, ((Collection<?>) attributes.get("results")).size());
     }
 
     @Test
-    public void detailsAndWatchUseTheFirstTitleWhenNoIdIsGiven() throws Exception {
+    void detailsAndWatchUseTheFirstTitleWhenNoIdIsGiven() throws Exception {
         get(new DetailsServlet(), Map.of());
         assertEquals("1", ((Map<?, ?>) attributes.get("movie")).get("id"));
         get(new WatchServlet(), Map.of());
@@ -75,13 +76,13 @@ public class ServletsTest {
     }
 
     @Test
-    public void everyHomeRowHasATitleAndAPicture() throws Exception {
+    void everyHomeRowHasATitleAndAPicture() throws Exception {
         get(new HomeServlet(), Map.of());
         List<?> rows = (List<?>) attributes.get("categories");
         assertEquals(6, rows.size());
         for (Object row : rows) {
             List<?> items = (List<?>) ((Map<?, ?>) row).get("items");
-            assertTrue("empty row", !items.isEmpty());
+            assertFalse(items.isEmpty(), "empty row");
             for (Object item : items) {
                 assertTrue(((Map<?, ?>) item).keySet().containsAll(List.of("title", "rating", "imageUrl")));
             }
