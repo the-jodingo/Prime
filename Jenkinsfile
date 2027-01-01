@@ -27,6 +27,11 @@ pipeline {
                 sh 'mvn -B clean package'
                 archiveArtifacts artifacts: 'target/*.war', fingerprint: true
             }
+            post {
+                always {
+                    junit 'target/surefire-reports/*.xml'
+                }
+            }
         }
 
         stage('Docker image') {

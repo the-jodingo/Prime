@@ -172,7 +172,7 @@ Every line should start with `200`.
 
 ## Build with Jenkins
 
-1. Install the Pipeline, Git, Timestamper and Workspace Cleanup plugins. The agent needs Docker.
+1. Install the Pipeline, Git, JUnit, Timestamper and Workspace Cleanup plugins. The agent needs Docker.
 2. In **Manage Jenkins > Tools**, add a JDK named `jdk21` and a Maven named `maven3`.
 3. Create a Pipeline job: *Pipeline script from SCM*, Git, this repository's URL, branch `*/master`.
 4. Select **Build Now**. The pipeline builds the WAR and the image, then loads every page once.
