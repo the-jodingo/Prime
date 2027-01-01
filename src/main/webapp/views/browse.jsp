@@ -20,9 +20,9 @@
                 <p>Discover movies, TV shows, originals, and more</p>
                 <div class="filter-buttons mt-3">
                     <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="movies">Movies</button>
-                    <button class="filter-btn" data-filter="tv">TV Shows</button>
-                    <button class="filter-btn" data-filter="originals">Originals</button>
+                    <c:forEach var="category" items="${categories}">
+                        <button class="filter-btn" data-filter="<c:out value='${category}'/>"><c:out value="${category}"/></button>
+                    </c:forEach>
                 </div>
             </div>
         </div>
@@ -30,7 +30,7 @@
         <!-- Categories Grid -->
         <div class="content-section">
             <c:forEach var="category" items="${categories}">
-                <section class="category-section">
+                <section class="category-section" data-category="<c:out value='${category}'/>">
                     <div class="section-header">
                         <h2 class="section-title">${category}</h2>
                         <a href="#" class="see-all">View All <i class="fas fa-chevron-right"></i></a>
@@ -39,7 +39,7 @@
                         <div class="carousel-container">
                             <c:forEach var="movie" items="${moviesByCategory[category]}">
                                 <div class="carousel-item">
-                                    <div class="content-card" data-category="${category.toLowerCase()}">
+                                    <div class="content-card">
                                         <img src="https://images.unsplash.com/photo-${category == 'Action & Adventure' ? '1517602302552-471fe67acf66' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop" 
                                              alt="${movie.title}" class="content-image">
                                         <div class="content-overlay">
@@ -147,6 +147,7 @@
         
         .filter-buttons {
             display: flex;
+            flex-wrap: wrap;
             gap: 0.5rem;
             flex-wrap: wrap;
         }

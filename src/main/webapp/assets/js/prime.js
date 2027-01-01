@@ -462,30 +462,17 @@ function initProfileImageUpload() {
     }
 }
 
-// Content filtering
+// Show one genre, or all of them
 function initContentFilter() {
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const contentItems = document.querySelectorAll('.content-item');
-    
+    const sections = document.querySelectorAll('.category-section');
+
     filterButtons.forEach(button => {
-        button.addEventListener('click', function() {
-            // Update active filter
-            filterButtons.forEach(btn => btn.classList.remove('active'));
-            this.classList.add('active');
-            
-            const filter = this.dataset.filter;
-            
-            // Filter content
-            contentItems.forEach(item => {
-                if (filter === 'all' || item.dataset.category === filter) {
-                    item.style.display = 'block';
-                    setTimeout(() => {
-                        item.classList.add('fade-in');
-                    }, 10);
-                } else {
-                    item.classList.remove('fade-in');
-                    item.style.display = 'none';
-                }
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+            filterButtons.forEach(btn => btn.classList.toggle('active', btn === button));
+            sections.forEach(section => {
+                section.hidden = filter !== 'all' && section.dataset.category !== filter;
             });
         });
     });
