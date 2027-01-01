@@ -28,6 +28,7 @@ public class WatchServlet extends HttpServlet {
                 "Arondir makes an unsettling discovery; a harfoot makes a discovery of her own.");
         video.put("duration", "68 min");
         video.put("nextEpisode", "Episode 2");
+        video.put("nextEpisodeTitle", "Adrift");
         video.put("nextEpisodeId", "2");
         
         // Episode list

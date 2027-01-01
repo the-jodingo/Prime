@@ -106,8 +106,7 @@
                     <h3>Next Episode</h3>
                     <div class="next-episode-card">
                         <div class="next-episode-info">
-                            <h4>${video.nextEpisode}: Episode Title</h4>
-                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                            <h4>${video.nextEpisode}: ${video.nextEpisodeTitle}</h4>
                             <a href="watch?id=${video.nextEpisodeId}" class="btn btn-primary">
                                 <i class="fas fa-play"></i>
                                 Play Next Episode
