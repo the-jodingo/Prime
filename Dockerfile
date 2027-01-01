@@ -21,7 +21,8 @@ COPY --from=build /app/target/amazon-prime-clone.war /usr/local/tomcat/webapps/R
 
 # Create non-root user for security
 RUN groupadd -r -g 10001 tomcat && useradd -r -u 10001 -g tomcat tomcat
-RUN chown -R tomcat:tomcat /usr/local/tomcat
+# Tomcat only needs to write to these folders. The rest stays owned by root.
+RUN mkdir -p /usr/local/tomcat/conf/Catalina && cd /usr/local/tomcat && chown -R tomcat:tomcat conf/Catalina logs temp webapps work
 USER 10001:10001
 
 # Expose Tomcat port
