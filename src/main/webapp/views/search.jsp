@@ -78,7 +78,8 @@
                 <h3>Popular Searches</h3>
                 <div class="search-tags">
                     <c:forEach var="search" items="${popularSearches}">
-                        <a href="search?q=${search}" class="search-tag">${search}</a>
+                        <c:url var="searchUrl" value="search"><c:param name="q" value="${search}"/></c:url>
+                        <a href="${searchUrl}" class="search-tag">${search}</a>
                     </c:forEach>
                 </div>
             </div>

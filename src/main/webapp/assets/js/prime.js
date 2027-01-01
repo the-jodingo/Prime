@@ -232,8 +232,6 @@ function initVideoPlayer() {
 // Search functionality
 function initSearch() {
     const searchInput = document.querySelector('.search-input');
-    const searchForm = document.querySelector('.search-form');
-    const searchTags = document.querySelectorAll('.search-tag');
     
     if (searchInput) {
         // Focus search input on '/' key press
@@ -263,16 +261,6 @@ function initSearch() {
             searchInput.focus();
         });
     }
-    
-    // Search tag clicks
-    searchTags.forEach(tag => {
-        tag.addEventListener('click', () => {
-            if (searchInput) {
-                searchInput.value = tag.textContent.trim();
-                if (searchForm) searchForm.submit();
-            }
-        });
-    });
 }
 
 // Tooltips
