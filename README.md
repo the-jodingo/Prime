@@ -53,7 +53,7 @@ Prime/
     ├── java/.../servlets/      One servlet per page
     ├── resources/movies.json   Sample data (not used by the app yet)
     └── webapp/
-        ├── WEB-INF/web.xml     Maps URLs to servlets
+        ├── WEB-INF/web.xml     Welcome page and session settings
         ├── index.jsp           Welcome page
         ├── views/              Main pages
         ├── partials/           Shared head, header and footer
