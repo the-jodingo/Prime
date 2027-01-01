@@ -74,7 +74,6 @@ Prime/
 
 You also need:
 
-- **Access to this repository.** It is private, so sign in first with `gh auth login`.
 - **Internet access on the server** to download dependencies during the build.
 - **Internet access in the browser.** Images, icons, and video load from Unsplash, cdnjs, and W3C. The video is the trailer of *Sintel* (© Blender Foundation, CC BY 3.0).
 - **An open firewall port** if other people will visit the app. On AWS EC2, allow the port in the instance's security group.
@@ -86,7 +85,7 @@ No environment variables, passwords, or database setup are needed.
 ## Get the code
 
 ```bash
-gh repo clone the-jodingo/Prime
+git clone https://github.com/the-jodingo/Prime.git
 cd Prime
 ```
 
