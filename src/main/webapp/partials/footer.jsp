@@ -58,7 +58,6 @@
         </div>
 
         <div class="footer-info">
-            <p>&copy; 1996-2024, Amazon.com, Inc. or its affiliates. All rights reserved.</p>
             <p>This is an educational clone project and is not affiliated with Amazon Prime Video.</p>
         </div>
 
