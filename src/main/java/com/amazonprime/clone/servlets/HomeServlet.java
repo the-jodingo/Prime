@@ -72,7 +72,7 @@ public class HomeServlet extends HttpServlet {
         String[][] originalsData = {
             {"The Boys", "2019", "3 Seasons", "8.7", "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop"},
             {"The Marvelous Mrs. Maisel", "2017", "5 Seasons", "8.7", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"},
-            {"Jack Ryan", "2018", "4 Seasons", "8.2", "https://images.unsplash.com/photo-1595769812725-4c6564f7528b?w=400&auto=format&fit=crop"},
+            {"Jack Ryan", "2018", "4 Seasons", "8.2", "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop"},
             {"Reacher", "2022", "1 Season", "8.1", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"},
             {"The Terminal List", "2022", "1 Season", "7.9", "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop"},
             {"The Wheel of Time", "2021", "1 Season", "7.2", "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&auto=format&fit=crop"}
@@ -99,7 +99,7 @@ public class HomeServlet extends HttpServlet {
             {"The Rings of Power", "S1 • E5", "68%", "8.5", "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&auto=format&fit=crop"},
             {"The Boys", "S3 • E6", "45%", "8.7", "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop"},
             {"Reacher", "S1 • E3", "92%", "8.1", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"},
-            {"Jack Ryan", "S3 • E2", "15%", "8.2", "https://images.unsplash.com/photo-1595769812725-4c6564f7528b?w=400&auto=format&fit=crop"},
+            {"Jack Ryan", "S3 • E2", "15%", "8.2", "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=400&auto=format&fit=crop"},
             {"The Marvelous Mrs. Maisel", "S4 • E1", "5%", "8.7", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         };
         

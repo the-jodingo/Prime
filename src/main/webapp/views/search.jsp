@@ -43,7 +43,7 @@
                 <div class="search-results">
                     <c:forEach var="result" items="${results}">
                         <div class="search-result-card">
-                            <img src="https://images.unsplash.com/photo-${result.id == 1 ? '1594909122845' : result.id == 2 ? '1536440136628' : '1595769812725'}-11baa439b7bf?w=400&auto=format&fit=crop" 
+                            <img src="https://images.unsplash.com/photo-${result.id == 1 ? '1594909122845-11baa439b7bf' : result.id == 2 ? '1536440136628-849c177e76a1' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop" 
                                  alt="${result.title}" class="search-result-image">
                             <div class="search-result-info">
                                 <h3 class="search-result-title">${result.title}</h3>

@@ -128,7 +128,7 @@
                     <c:forEach var="similar" items="${similarContent}">
                         <div class="carousel-item">
                             <div class="content-card">
-                                <img src="https://images.unsplash.com/photo-${similar.id == 2 ? '1536440136628' : '1595769812725'}-849c177e76a1?w=400&auto=format&fit=crop" 
+                                <img src="https://images.unsplash.com/photo-${similar.id == 2 ? '1536440136628-849c177e76a1' : '1594909122845-11baa439b7bf'}?w=400&auto=format&fit=crop" 
                                      alt="${similar.title}" class="content-image">
                                 <div class="content-overlay">
                                     <button class="btn btn-primary btn-small">

@@ -120,7 +120,7 @@
                     <div class="watchlist-grid">
                         <c:forEach var="item" items="${watchlist}">
                             <div class="watchlist-item">
-                                <img src="https://images.unsplash.com/photo-${item.id == 1 ? '1594909122845' : item.id == 2 ? '1517602302552' : '1536440136628'}-11baa439b7bf?w=300&auto=format&fit=crop" 
+                                <img src="https://images.unsplash.com/photo-${item.id == 1 ? '1594909122845-11baa439b7bf' : item.id == 2 ? '1517602302552-471fe67acf66' : '1536440136628-849c177e76a1'}?w=300&auto=format&fit=crop" 
                                      alt="${item.title}" class="watchlist-image">
                                 <div class="watchlist-info">
                                     <div class="watchlist-title">${item.title}</div>

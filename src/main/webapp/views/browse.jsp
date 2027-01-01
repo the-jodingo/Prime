@@ -40,7 +40,7 @@
                             <c:forEach var="movie" items="${moviesByCategory[category]}">
                                 <div class="carousel-item">
                                     <div class="content-card" data-category="${category.toLowerCase()}">
-                                        <img src="https://images.unsplash.com/photo-${category == 'Action & Adventure' ? '1517602302552' : '1489599849927'}-471fe67acf66?w=400&auto=format&fit=crop" 
+                                        <img src="https://images.unsplash.com/photo-${category == 'Action & Adventure' ? '1517602302552-471fe67acf66' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop" 
                                              alt="${movie.title}" class="content-image">
                                         <div class="content-overlay">
                                             <button class="btn btn-primary btn-small">
