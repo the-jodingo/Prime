@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <div class="search-container">
             <!-- Search Header -->
@@ -43,7 +43,7 @@
                 <div class="search-results">
                     <c:forEach var="result" items="${results}">
                         <div class="search-result-card">
-                            <img src="https://images.unsplash.com/photo-${result.id == 1 ? '1594909122845-11baa439b7bf' : result.id == 2 ? '1536440136628-849c177e76a1' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop" 
+                            <img src="https://images.unsplash.com/photo-${result.id == 1 ? '1594909122845-11baa439b7bf' : result.id == 2 ? '1536440136628-849c177e76a1' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop"
                                  alt="${result.title}" class="search-result-image">
                             <div class="search-result-info">
                                 <h3 class="search-result-title">${result.title}</h3>
@@ -102,7 +102,7 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <div class="filter-group">
                         <h4>Genre</h4>
                         <div class="filter-checkboxes">
@@ -124,7 +124,7 @@
                             </label>
                         </div>
                     </div>
-                    
+
                     <div class="filter-group">
                         <h4>Year</h4>
                         <div class="year-range">
@@ -142,7 +142,7 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
     <style>
         .search-filters {
@@ -151,42 +151,42 @@
             padding: 2rem;
             margin-top: 3rem;
         }
-        
+
         .filter-options {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 2rem;
             margin-bottom: 2rem;
         }
-        
+
         .filter-group h4 {
             margin-bottom: 1rem;
             color: var(--prime-blue);
         }
-        
+
         .filter-checkboxes {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
         }
-        
+
         .filter-checkbox {
             display: flex;
             align-items: center;
             gap: 0.5rem;
             cursor: pointer;
         }
-        
+
         .filter-checkbox input[type="checkbox"] {
             width: 18px;
             height: 18px;
             accent-color: var(--prime-blue);
         }
-        
+
         .year-range {
             margin-top: 1rem;
         }
-        
+
         .year-slider {
             width: 100%;
             height: 4px;
@@ -194,7 +194,7 @@
             background: var(--prime-gray-dark);
             border-radius: 2px;
         }
-        
+
         .year-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: 16px;
@@ -203,7 +203,7 @@
             background: var(--prime-blue);
             cursor: pointer;
         }
-        
+
         .year-labels {
             display: flex;
             justify-content: space-between;
@@ -211,7 +211,7 @@
             color: var(--prime-gray);
             font-size: 0.9rem;
         }
-        
+
         .search-result-actions {
             display: flex;
             gap: 0.5rem;

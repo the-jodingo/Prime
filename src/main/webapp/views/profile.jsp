@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <div class="profile-container">
             <!-- Profile Header -->
@@ -117,7 +117,7 @@
                     <div class="watchlist-grid">
                         <c:forEach var="item" items="${watchlist}">
                             <div class="watchlist-item">
-                                <img src="https://images.unsplash.com/photo-${item.id == 1 ? '1594909122845-11baa439b7bf' : item.id == 2 ? '1517602302552-471fe67acf66' : '1536440136628-849c177e76a1'}?w=300&auto=format&fit=crop" 
+                                <img src="https://images.unsplash.com/photo-${item.id == 1 ? '1594909122845-11baa439b7bf' : item.id == 2 ? '1517602302552-471fe67acf66' : '1536440136628-849c177e76a1'}?w=300&auto=format&fit=crop"
                                      alt="${item.title}" class="watchlist-image">
                                 <div class="watchlist-info">
                                     <div class="watchlist-title">${item.title}</div>
@@ -203,7 +203,7 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
     <style>
         .profile-actions {
@@ -212,68 +212,68 @@
             flex-direction: column;
             gap: 0.5rem;
         }
-        
+
         .account-info {
             margin-bottom: 1.5rem;
         }
-        
+
         .info-item {
             display: flex;
             justify-content: space-between;
             padding: 0.5rem 0;
             border-bottom: 1px solid var(--prime-gray-dark);
         }
-        
+
         .info-item:last-child {
             border-bottom: none;
         }
-        
+
         .info-label {
             color: var(--prime-gray);
         }
-        
+
         .info-value {
             font-weight: 500;
         }
-        
+
         .section-actions {
             display: flex;
             gap: 0.5rem;
             margin-top: 1rem;
             flex-wrap: wrap;
         }
-        
+
         .watchlist-actions {
             display: flex;
             gap: 0.25rem;
             margin-top: 0.5rem;
         }
-        
+
         .preferences-list {
             display: flex;
             flex-direction: column;
             gap: 1rem;
         }
-        
+
         .preference-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        
+
         .switch {
             position: relative;
             display: inline-block;
             width: 50px;
             height: 24px;
         }
-        
+
         .switch input {
             opacity: 0;
             width: 0;
             height: 0;
         }
-        
+
         .slider {
             position: absolute;
             cursor: pointer;
@@ -285,7 +285,7 @@
             transition: .4s;
             border-radius: 24px;
         }
-        
+
         .slider:before {
             position: absolute;
             content: "";
@@ -297,15 +297,15 @@
             transition: .4s;
             border-radius: 50%;
         }
-        
+
         input:checked + .slider {
             background-color: var(--prime-blue);
         }
-        
+
         input:checked + .slider:before {
             transform: translateX(26px);
         }
-        
+
         .preference-select {
             background: var(--prime-dark);
             border: 1px solid var(--prime-gray-dark);
@@ -314,14 +314,14 @@
             border-radius: 4px;
             min-width: 120px;
         }
-        
+
         .devices-list {
             display: flex;
             flex-direction: column;
             gap: 1rem;
             margin-top: 1rem;
         }
-        
+
         .device-item {
             display: flex;
             align-items: center;
@@ -330,20 +330,20 @@
             background: var(--prime-dark);
             border-radius: 8px;
         }
-        
+
         .device-item i {
             font-size: 1.5rem;
             color: var(--prime-blue);
         }
-        
+
         .device-info {
             flex: 1;
         }
-        
+
         .device-name {
             font-weight: bold;
         }
-        
+
         .device-status {
             font-size: 0.9rem;
             color: var(--prime-gray);

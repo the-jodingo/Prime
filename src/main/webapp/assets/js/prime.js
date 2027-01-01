@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initMobileMenu();
     initVideoPlayer();
     initSearch();
-    
+
     // Add fade-in animation to all cards
     animateCards();
 });
@@ -15,13 +15,13 @@ document.addEventListener('DOMContentLoaded', function() {
 function initHeaderScroll() {
     const header = document.querySelector('.prime-header');
     let lastScroll = 0;
-    
+
     window.addEventListener('scroll', () => {
         const currentScroll = window.pageYOffset;
-        
+
         if (currentScroll > 50) {
             header.classList.add('scrolled');
-            
+
             if (currentScroll > lastScroll && currentScroll > 100) {
                 header.style.transform = 'translateY(-100%)';
             } else {
@@ -31,7 +31,7 @@ function initHeaderScroll() {
             header.classList.remove('scrolled');
             header.style.transform = 'translateY(0)';
         }
-        
+
         lastScroll = currentScroll;
     });
 }
@@ -42,21 +42,21 @@ function initMobileMenu() {
     const closeMenuBtn = document.querySelector('.close-menu');
     const mobileMenu = document.querySelector('.mobile-menu');
     const mobileLinks = document.querySelectorAll('.mobile-link');
-    
+
     if (mobileMenuBtn) {
         mobileMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.add('active');
             document.body.style.overflow = 'hidden';
         });
     }
-    
+
     if (closeMenuBtn) {
         closeMenuBtn.addEventListener('click', () => {
             mobileMenu.classList.remove('active');
             document.body.style.overflow = '';
         });
     }
-    
+
     // Close menu when clicking on links
     mobileLinks.forEach(link => {
         link.addEventListener('click', () => {
@@ -64,7 +64,7 @@ function initMobileMenu() {
             document.body.style.overflow = '';
         });
     });
-    
+
     // Close menu when clicking outside
     document.addEventListener('click', (e) => {
         if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
@@ -82,7 +82,7 @@ function initVideoPlayer() {
     const volumeSlider = document.querySelector('.volume-slider');
     const progressBar = document.querySelector('.progress-bar');
     const fullscreenBtn = document.querySelector('.fullscreen-btn');
-    
+
     if (videoPlayer) {
         // Play/Pause
         if (playBtn) {
@@ -92,7 +92,7 @@ function initVideoPlayer() {
                 if (pauseBtn) pauseBtn.style.display = 'block';
             });
         }
-        
+
         if (pauseBtn) {
             pauseBtn.addEventListener('click', () => {
                 videoPlayer.pause();
@@ -100,14 +100,14 @@ function initVideoPlayer() {
                 if (playBtn) playBtn.style.display = 'block';
             });
         }
-        
+
         // Volume control
         if (volumeSlider) {
             volumeSlider.addEventListener('input', (e) => {
                 videoPlayer.volume = e.target.value;
             });
         }
-        
+
         // Progress bar
         if (progressBar) {
             videoPlayer.addEventListener('timeupdate', () => {
@@ -115,7 +115,7 @@ function initVideoPlayer() {
                 progressBar.style.width = `${progress}%`;
             });
         }
-        
+
         // Fullscreen
         if (fullscreenBtn) {
             fullscreenBtn.addEventListener('click', () => {
@@ -128,7 +128,7 @@ function initVideoPlayer() {
                 }
             });
         }
-        
+
         // Keyboard controls
         document.addEventListener('keydown', (e) => {
             switch(e.key.toLowerCase()) {
@@ -164,16 +164,16 @@ function initVideoPlayer() {
             }
         });
     }
-    
+
     // Episode selection
     const episodeCards = document.querySelectorAll('.episode-card');
     episodeCards.forEach(card => {
         card.addEventListener('click', () => {
             episodeCards.forEach(c => c.classList.remove('active'));
             card.classList.add('active');
-            
+
             const episodeTitle = card.querySelector('.episode-title').textContent;
-            
+
             // Update video info
             if (document.querySelector('.video-title')) {
                 document.querySelector('.video-title').textContent = episodeTitle;
@@ -185,7 +185,7 @@ function initVideoPlayer() {
 // Search functionality
 function initSearch() {
     const searchInput = document.querySelector('.search-input');
-    
+
     if (searchInput) {
         // Focus search input on '/' key press
         document.addEventListener('keydown', (e) => {
@@ -194,7 +194,7 @@ function initSearch() {
                 searchInput.focus();
             }
         });
-        
+
         // Clear button
         const clearBtn = document.createElement('button');
         clearBtn.type = 'button';
@@ -202,13 +202,13 @@ function initSearch() {
         clearBtn.setAttribute('aria-label', 'Clear the search');
         clearBtn.innerHTML = '<i class="fas fa-times"></i>';
         clearBtn.style.display = 'none';
-        
+
         searchInput.parentNode.appendChild(clearBtn);
-        
+
         searchInput.addEventListener('input', () => {
             clearBtn.style.display = searchInput.value ? 'block' : 'none';
         });
-        
+
         clearBtn.addEventListener('click', () => {
             searchInput.value = '';
             clearBtn.style.display = 'none';
@@ -220,7 +220,7 @@ function initSearch() {
 // Animate cards on scroll
 function animateCards() {
     const cards = document.querySelectorAll('.content-card, .search-result-card, .watchlist-item');
-    
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -230,7 +230,7 @@ function animateCards() {
     }, {
         threshold: 0.1
     });
-    
+
     cards.forEach(card => {
         observer.observe(card);
     });
@@ -239,14 +239,14 @@ function animateCards() {
 // Watchlist functionality
 function initWatchlist() {
     const watchlistButtons = document.querySelectorAll('.watchlist-btn');
-    
+
     watchlistButtons.forEach(button => {
         button.addEventListener('click', function() {
             const isInWatchlist = this.classList.contains('added');
-            
+
             // Toggle watchlist state
             this.classList.toggle('added');
-            
+
             if (isInWatchlist) {
                 this.innerHTML = '<i class="far fa-bookmark"></i> Add to Watchlist';
                 showNotification('Removed from Watchlist');
@@ -264,14 +264,14 @@ function showNotification(message, type = 'success') {
     notification.className = `notification notification-${type}`;
     notification.setAttribute('role', 'status');
     notification.textContent = message;
-    
+
     document.body.appendChild(notification);
-    
+
     // Animate in
     setTimeout(() => {
         notification.classList.add('show');
     }, 10);
-    
+
     // Remove after 3 seconds
     setTimeout(() => {
         notification.classList.remove('show');
@@ -284,11 +284,11 @@ function showNotification(message, type = 'success') {
 // Rating functionality
 function initRatings() {
     const ratingStars = document.querySelectorAll('.rating-star');
-    
+
     ratingStars.forEach(star => {
         star.addEventListener('click', function() {
             const rating = this.dataset.rating;
-            
+
             // Set active state
             ratingStars.forEach(s => {
                 if (parseInt(s.dataset.rating) <= parseInt(rating)) {
@@ -297,13 +297,13 @@ function initRatings() {
                     s.classList.remove('active');
                 }
             });
-            
+
             showNotification(`Rated ${rating} out of 5 stars`);
         });
-        
+
         star.addEventListener('mouseenter', function() {
             const rating = this.dataset.rating;
-            
+
             ratingStars.forEach(s => {
                 if (parseInt(s.dataset.rating) <= parseInt(rating)) {
                     s.classList.add('hover');
@@ -312,7 +312,7 @@ function initRatings() {
                 }
             });
         });
-        
+
         star.addEventListener('mouseleave', function() {
             ratingStars.forEach(s => {
                 s.classList.remove('hover');
@@ -325,13 +325,13 @@ function initRatings() {
 function initProfileImageUpload() {
     const profileImageInput = document.getElementById('profile-image-input');
     const profileAvatar = document.querySelector('.profile-avatar-large');
-    
+
     if (profileImageInput && profileAvatar) {
         profileImageInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (file) {
                 const reader = new FileReader();
-                
+
                 reader.onload = function(event) {
                     // Create image element to check dimensions
                     const img = new Image();
@@ -339,19 +339,19 @@ function initProfileImageUpload() {
                         // Create canvas for circular crop
                         const canvas = document.createElement('canvas');
                         const ctx = canvas.getContext('2d');
-                        
+
                         const size = Math.min(img.width, img.height);
                         canvas.width = size;
                         canvas.height = size;
-                        
+
                         // Draw circular image
                         ctx.beginPath();
                         ctx.arc(size/2, size/2, size/2, 0, Math.PI * 2);
                         ctx.closePath();
                         ctx.clip();
-                        
+
                         ctx.drawImage(img, (img.width - size)/2, (img.height - size)/2, size, size, 0, 0, size, size);
-                        
+
                         // Update profile avatar
                         profileAvatar.innerHTML = '';
                         const newImage = document.createElement('img');
@@ -360,14 +360,14 @@ function initProfileImageUpload() {
                         newImage.style.height = '100%';
                         newImage.style.borderRadius = '50%';
                         newImage.style.objectFit = 'cover';
-                        
+
                         profileAvatar.appendChild(newImage);
                         showNotification('Profile image updated successfully');
                     };
-                    
+
                     img.src = event.target.result;
                 };
-                
+
                 reader.readAsDataURL(file);
             }
         });
@@ -397,7 +397,7 @@ window.addEventListener('load', function() {
     initRatings();
     initProfileImageUpload();
     initContentFilter();
-    
+
     // Remove loading screen
     const loadingScreen = document.querySelector('.loading-screen');
     if (loadingScreen) {

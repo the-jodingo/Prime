@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <!-- Hero Section -->
         <section class="hero-section">
@@ -78,7 +78,7 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
 </body>
 </html>

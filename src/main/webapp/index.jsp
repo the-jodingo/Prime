@@ -14,7 +14,7 @@
             <p>Loading your entertainment...</p>
         </div>
     </div>
-    
+
     <script>
         setTimeout(() => {
             window.location.href = 'home';

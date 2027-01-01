@@ -16,12 +16,12 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(name = "ProfileServlet", value = "/profile")
 public class ProfileServlet extends HttpServlet {
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
+
         // User profile data
         Map<String, Object> user = new HashMap<>();
         user.put("name", "Kastro");
@@ -33,7 +33,7 @@ public class ProfileServlet extends HttpServlet {
         user.put("profiles", 3);
         user.put("watchlistItems", 42);
         user.put("continueWatching", 8);
-        
+
         // Watch history
         List<Map<String, String>> watchHistory = new ArrayList<>();
         String[][] historyData = {
@@ -42,7 +42,7 @@ public class ProfileServlet extends HttpServlet {
             {"Reacher", "Season 1, Episode 4", "2 weeks ago", "45%"},
             {"Jack Ryan", "Season 3, Episode 3", "3 weeks ago", "100%"}
         };
-        
+
         for (String[] data : historyData) {
             Map<String, String> item = new HashMap<>();
             item.put("title", data[0]);
@@ -51,7 +51,7 @@ public class ProfileServlet extends HttpServlet {
             item.put("progress", data[3]);
             watchHistory.add(item);
         }
-        
+
         // Watchlist
         List<Map<String, String>> watchlist = new ArrayList<>();
         String[][] watchlistData = {
@@ -60,7 +60,7 @@ public class ProfileServlet extends HttpServlet {
             {"Tom Clancy's Without Remorse", "2021", "Action", "Movie"},
             {"The Wheel of Time", "2021", "Fantasy", "8 Episodes"}
         };
-        
+
         for (int i = 0; i < watchlistData.length; i++) {
             Map<String, String> item = new HashMap<>();
             item.put("id", String.valueOf(i + 1));
@@ -70,7 +70,7 @@ public class ProfileServlet extends HttpServlet {
             item.put("info", watchlistData[i][3]);
             watchlist.add(item);
         }
-        
+
         request.setAttribute("user", user);
         request.setAttribute("watchHistory", watchHistory);
         request.setAttribute("watchlist", watchlist);

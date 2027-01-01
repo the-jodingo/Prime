@@ -14,17 +14,17 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(name = "SearchServlet", value = "/search")
 public class SearchServlet extends HttpServlet {
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
+
         String query = request.getParameter("q");
-        
+
         // Sample search results
         List<Map<String, String>> results = new ArrayList<>();
-        
+
         if (query != null && !query.trim().isEmpty()) {
             // Mock search results
             String[][] mockResults = {
@@ -37,7 +37,7 @@ public class SearchServlet extends HttpServlet {
                 {"The Wheel of Time", "2021", "TV Series", "7.2/10"},
                 {"Tom Clancy's Without Remorse", "2021", "Movie", "5.7/10"}
             };
-            
+
             for (int i = 0; i < mockResults.length; i++) {
                 if (mockResults[i][0].toLowerCase().contains(query.trim().toLowerCase())) {
                     Map<String, String> result = new HashMap<>();
@@ -50,14 +50,14 @@ public class SearchServlet extends HttpServlet {
                 }
             }
         }
-        
+
         // Popular searches
         List<String> popularSearches = Arrays.asList(
-            "The Boys", "Jack Ryan", "Reacher", 
+            "The Boys", "Jack Ryan", "Reacher",
             "The Marvelous Mrs. Maisel", "The Terminal List",
             "The Wheel of Time", "Thursday Night Football"
         );
-        
+
         request.setAttribute("query", query);
         request.setAttribute("results", results);
         request.setAttribute("popularSearches", popularSearches);

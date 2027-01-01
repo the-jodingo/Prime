@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <!-- Movie Details Hero -->
         <section class="details-hero">
@@ -125,7 +125,7 @@
                     <c:forEach var="similar" items="${similarContent}">
                         <div class="carousel-item">
                             <div class="content-card">
-                                <img src="https://images.unsplash.com/photo-${similar.id == 2 ? '1536440136628-849c177e76a1' : '1594909122845-11baa439b7bf'}?w=400&auto=format&fit=crop" 
+                                <img src="https://images.unsplash.com/photo-${similar.id == 2 ? '1536440136628-849c177e76a1' : '1594909122845-11baa439b7bf'}?w=400&auto=format&fit=crop"
                                      alt="${similar.title}" class="content-image">
                                 <div class="content-overlay">
                                     <button class="btn btn-primary btn-small">
@@ -185,7 +185,7 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
     <style>
         .details-actions {
@@ -194,62 +194,62 @@
             margin-top: 2rem;
             flex-wrap: wrap;
         }
-        
+
         .details-info {
             background: rgba(255,255,255,0.05);
             padding: 1.5rem;
             border-radius: 8px;
             margin-top: 2rem;
         }
-        
+
         .details-info p {
             margin-bottom: 0.5rem;
         }
-        
+
         .reviews-container {
             background: var(--prime-dark-secondary);
             border-radius: 8px;
             padding: 2rem;
         }
-        
+
         .overall-rating {
             text-align: center;
             margin-bottom: 2rem;
         }
-        
+
         .rating-score {
             font-size: 3rem;
             font-weight: bold;
             color: var(--prime-yellow);
         }
-        
+
         .rating-score .out-of {
             font-size: 1.5rem;
             color: var(--prime-gray);
         }
-        
+
         .rating-stars {
             color: var(--prime-yellow);
             font-size: 1.5rem;
             margin: 0.5rem 0;
         }
-        
+
         .rating-count {
             color: var(--prime-gray);
         }
-        
+
         .rating-input {
             color: var(--prime-yellow);
             font-size: 1.5rem;
             margin: 1rem 0;
             cursor: pointer;
         }
-        
+
         .rating-star:hover,
         .rating-star.active {
             color: var(--prime-yellow);
         }
-        
+
         .review-textarea {
             width: 100%;
             min-height: 100px;
@@ -261,7 +261,7 @@
             margin-bottom: 1rem;
             resize: vertical;
         }
-        
+
         .review-textarea:focus {
             outline: none;
             border-color: var(--prime-blue);

@@ -13,15 +13,15 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(name = "WatchServlet", value = "/watch")
 public class WatchServlet extends HttpServlet {
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
+
         String videoId = request.getParameter("id");
         if (videoId == null) videoId = "1";
-        
+
         // Video data
         Map<String, Object> video = new HashMap<>();
         video.put("id", videoId);
@@ -35,7 +35,7 @@ public class WatchServlet extends HttpServlet {
         video.put("nextEpisode", "Episode 2");
         video.put("nextEpisodeTitle", "Adrift");
         video.put("nextEpisodeId", "2");
-        
+
         // Episode list
         List<Map<String, String>> episodes = new ArrayList<>();
         String[] episodeTitles = {
@@ -48,7 +48,7 @@ public class WatchServlet extends HttpServlet {
             "The Eye",
             "Alloyed"
         };
-        
+
         for (int i = 0; i < episodeTitles.length; i++) {
             Map<String, String> episode = new HashMap<>();
             episode.put("number", String.valueOf(i + 1));
@@ -57,7 +57,7 @@ public class WatchServlet extends HttpServlet {
             episode.put("description", "Episode description for " + episodeTitles[i]);
             episodes.add(episode);
         }
-        
+
         request.setAttribute("video", video);
         request.setAttribute("episodes", episodes);
         request.getRequestDispatcher("/views/watch.jsp").forward(request, response);

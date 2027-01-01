@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <div class="watch-container">
             <!-- Video Player -->
@@ -78,7 +78,7 @@
                 <h2 class="section-title">Episodes</h2>
                 <div class="episodes-grid">
                     <c:forEach var="episode" items="${episodes}">
-                        <div class="episode-card ${episode.number == video.episode ? 'active' : ''}" 
+                        <div class="episode-card ${episode.number == video.episode ? 'active' : ''}"
                              onclick="loadEpisode(${episode.number})">
                             <div class="episode-number">Episode ${episode.number}</div>
                             <div class="episode-title">${episode.title}</div>
@@ -121,7 +121,7 @@
                         <!-- Related content items -->
                         <div class="carousel-item">
                             <div class="content-card">
-                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop" 
+                                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop"
                                      alt="The Boys" class="content-image">
                                 <div class="content-info">
                                     <h3 class="content-title">The Boys</h3>
@@ -142,49 +142,49 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
     <script>
         function loadEpisode(episodeNumber) {
             // Update URL and video
             const newUrl = `watch?id=\${episodeNumber}`;
             window.history.pushState({}, '', newUrl);
-            
+
             // Update page title
             document.title = `Episode \${episodeNumber} - Prime Video`;
-            
+
             // Update active episode
             document.querySelectorAll('.episode-card').forEach(card => {
                 card.classList.remove('active');
             });
             event.currentTarget.classList.add('active');
-            
+
             // Show loading state
             const videoPlayer = document.getElementById('main-video-player');
             videoPlayer.style.opacity = '0.5';
-            
+
             // Simulate loading new video
             setTimeout(() => {
                 videoPlayer.style.opacity = '1';
                 videoPlayer.play();
             }, 1000);
         }
-        
+
         // Update video time display
         const videoPlayer = document.getElementById('main-video-player');
         const currentTimeEl = document.querySelector('.current-time');
         const durationEl = document.querySelector('.duration');
-        
+
         videoPlayer.addEventListener('loadedmetadata', () => {
             const duration = formatTime(videoPlayer.duration);
             durationEl.textContent = duration;
         });
-        
+
         videoPlayer.addEventListener('timeupdate', () => {
             const currentTime = formatTime(videoPlayer.currentTime);
             currentTimeEl.textContent = currentTime;
         });
-        
+
         function formatTime(seconds) {
             const minutes = Math.floor(seconds / 60);
             const secs = Math.floor(seconds % 60);
@@ -202,11 +202,11 @@
             opacity: 0;
             transition: opacity 0.3s ease;
         }
-        
+
         .video-player-container:hover .player-controls {
             opacity: 1;
         }
-        
+
         .progress-container {
             width: 100%;
             height: 4px;
@@ -215,20 +215,20 @@
             margin-bottom: 1rem;
             cursor: pointer;
         }
-        
+
         .progress-container .progress-bar {
             height: 100%;
             background: var(--prime-blue);
             border-radius: 2px;
             width: 0%;
         }
-        
+
         .control-buttons {
             display: flex;
             align-items: center;
             gap: 1rem;
         }
-        
+
         .control-btn {
             background: transparent;
             border: none;
@@ -237,13 +237,13 @@
             cursor: pointer;
             padding: 0.5rem;
         }
-        
+
         .volume-control {
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
-        
+
         .volume-slider {
             width: 80px;
             height: 4px;
@@ -251,7 +251,7 @@
             background: rgba(255, 255, 255, 0.2);
             border-radius: 2px;
         }
-        
+
         .volume-slider::-webkit-slider-thumb {
             -webkit-appearance: none;
             width: 12px;
@@ -260,20 +260,20 @@
             background: var(--prime-blue);
             cursor: pointer;
         }
-        
+
         .time-display {
             margin-left: auto;
             font-size: 0.9rem;
             color: rgba(255, 255, 255, 0.8);
         }
-        
+
         .video-actions {
             display: flex;
             gap: 1rem;
             margin-top: 1.5rem;
             flex-wrap: wrap;
         }
-        
+
         .watching-badge {
             background: var(--prime-blue);
             color: white;
@@ -284,30 +284,30 @@
             align-items: center;
             gap: 0.25rem;
         }
-        
+
         .next-episode {
             margin-top: 3rem;
             padding: 2rem;
             background: var(--prime-dark-secondary);
             border-radius: 8px;
         }
-        
+
         .next-episode h3 {
             margin-bottom: 1rem;
             color: var(--prime-blue);
         }
-        
+
         .next-episode-card {
             display: flex;
             align-items: center;
             gap: 2rem;
         }
-        
+
         .next-episode-info h4 {
             font-size: 1.5rem;
             margin-bottom: 0.5rem;
         }
-        
+
         .related-content {
             margin-top: 3rem;
         }

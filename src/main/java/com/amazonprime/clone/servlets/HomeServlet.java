@@ -13,12 +13,12 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(name = "HomeServlet", value = "/home")
 public class HomeServlet extends HttpServlet {
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
+
         // Set featured content attributes
         request.setAttribute("featuredTitle", "The Lord of the Rings: The Rings of Power");
         request.setAttribute("featuredDescription", "Epic drama set thousands of years before the events of J.R.R. Tolkien's " +
@@ -27,21 +27,21 @@ public class HomeServlet extends HttpServlet {
         request.setAttribute("featuredGenre", "Fantasy • Drama • Adventure");
         request.setAttribute("featuredRating", "8.5/10");
         request.setAttribute("featuredYear", "2022");
-        
+
         // Prepare categories data for home page
         List<Map<String, Object>> categories = new ArrayList<>();
-        
+
         categories.add(Map.of("name", "Prime Originals", "items", getOriginals()));
         categories.add(Map.of("name", "Continue Watching", "items", getContinueWatching()));
         categories.add(Map.of("name", "Movies", "items", getMovies()));
         categories.add(Map.of("name", "TV Shows", "items", getTVShows()));
         categories.add(Map.of("name", "Trending Now", "items", getTrending()));
         categories.add(Map.of("name", "Recently Added", "items", getRecentlyAdded()));
-        
+
         request.setAttribute("categories", categories);
         request.getRequestDispatcher("/views/home.jsp").forward(request, response);
     }
-    
+
     private List<Map<String, String>> getOriginals() {
         return items(List.of("title", "year", "info", "rating", "imageUrl"), new String[][] {
             {"The Boys", "2019", "3 Seasons", "8.7", "https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&auto=format&fit=crop"},
@@ -52,7 +52,7 @@ public class HomeServlet extends HttpServlet {
             {"The Wheel of Time", "2021", "1 Season", "7.2", "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     private List<Map<String, String>> getContinueWatching() {
         return items(List.of("title", "episode", "progress", "rating", "imageUrl"), new String[][] {
             {"The Rings of Power", "S1 • E5", "68%", "8.5", "https://images.unsplash.com/photo-1594909122845-11baa439b7bf?w=400&auto=format&fit=crop"},
@@ -62,7 +62,7 @@ public class HomeServlet extends HttpServlet {
             {"The Marvelous Mrs. Maisel", "S4 • E1", "5%", "8.7", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     private List<Map<String, String>> getMovies() {
         return items(List.of("title", "year", "genre", "rating", "imageUrl"), new String[][] {
             {"Tom Clancy's Without Remorse", "2021", "Action", "5.7", "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=400&auto=format&fit=crop"},
@@ -72,7 +72,7 @@ public class HomeServlet extends HttpServlet {
             {"One Night in Miami", "2020", "Drama", "7.1", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     private List<Map<String, String>> getTVShows() {
         return items(List.of("title", "year", "genre", "rating", "imageUrl"), new String[][] {
             {"The Expanse", "2015", "Sci-Fi • Drama", "8.5", "https://images.unsplash.com/photo-1531259683007-016a7b628fc3?w=400&auto=format&fit=crop"},
@@ -82,7 +82,7 @@ public class HomeServlet extends HttpServlet {
             {"The Wilds", "2020", "Drama • Mystery", "7.3", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     private List<Map<String, String>> getTrending() {
         return items(List.of("title", "year", "genre", "rating", "imageUrl"), new String[][] {
             {"Thursday Night Football", "Live", "Sports", "Live", "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&auto=format&fit=crop"},
@@ -92,7 +92,7 @@ public class HomeServlet extends HttpServlet {
             {"Cinderella", "2021", "Musical • Romance", "5.9", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     private List<Map<String, String>> getRecentlyAdded() {
         return items(List.of("title", "year", "genre", "rating", "imageUrl"), new String[][] {
             {"Catherine Called Birdy", "2022", "Comedy • Drama", "7.1", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"},
@@ -102,7 +102,7 @@ public class HomeServlet extends HttpServlet {
             {"Argentina, 1985", "2022", "Drama • History", "7.5", "https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=400&auto=format&fit=crop"}
         });
     }
-    
+
     /** Turns each line of values into an item with the given keys. */
     private static List<Map<String, String>> items(List<String> keys, String[][] lines) {
         List<Map<String, String>> items = new ArrayList<>();

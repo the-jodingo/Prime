@@ -14,12 +14,12 @@ import javax.servlet.http.HttpServletResponse;
 
 @WebServlet(name = "BrowseServlet", value = "/browse")
 public class BrowseServlet extends HttpServlet {
-    
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
         response.setContentType("text/html;charset=UTF-8");
-        
+
         // Categories for browsing
         List<String> categories = Arrays.asList(
             "Action & Adventure",
@@ -32,13 +32,13 @@ public class BrowseServlet extends HttpServlet {
             "Documentary",
             "Kids & Family"
         );
-        
+
         // Featured movies by category
         Map<String, List<Map<String, String>>> moviesByCategory = new HashMap<>();
-        
+
         for (String category : categories) {
             List<Map<String, String>> movies = new ArrayList<>();
-            
+
             // Add sample movies for each category
             for (int i = 1; i <= 6; i++) {
                 Map<String, String> movie = new HashMap<>();
@@ -48,10 +48,10 @@ public class BrowseServlet extends HttpServlet {
                 movie.put("duration", (90 + i * 10) + " min");
                 movies.add(movie);
             }
-            
+
             moviesByCategory.put(category, movies);
         }
-        
+
         request.setAttribute("categories", categories);
         request.setAttribute("moviesByCategory", moviesByCategory);
         request.getRequestDispatcher("/views/browse.jsp").forward(request, response);

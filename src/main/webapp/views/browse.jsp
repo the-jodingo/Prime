@@ -8,7 +8,7 @@
 </head>
 <body>
     <%@ include file="/partials/header.jsp" %>
-    
+
     <main class="main-content">
         <!-- Browse Header -->
         <div class="hero-section" style="height: 40vh; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=1600&auto=format&fit=crop');">
@@ -37,7 +37,7 @@
                             <c:forEach var="movie" items="${moviesByCategory[category]}">
                                 <div class="carousel-item">
                                     <div class="content-card">
-                                        <img src="https://images.unsplash.com/photo-${category == 'Action & Adventure' ? '1517602302552-471fe67acf66' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop" 
+                                        <img src="https://images.unsplash.com/photo-${category == 'Action & Adventure' ? '1517602302552-471fe67acf66' : '1489599849927-2ee91cede3ba'}?w=400&auto=format&fit=crop"
                                              alt="${movie.title}" class="content-image">
                                         <div class="content-overlay">
                                             <button class="btn btn-primary btn-small">
@@ -72,7 +72,7 @@
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
-    
+
     <script src="assets/js/prime.js"></script>
     <style>
         .filter-buttons {
@@ -81,7 +81,7 @@
             gap: 0.5rem;
             flex-wrap: wrap;
         }
-        
+
         .filter-btn {
             background: rgba(255,255,255,0.1);
             border: 1px solid rgba(255,255,255,0.2);
@@ -92,13 +92,13 @@
             transition: all 0.3s ease;
             backdrop-filter: blur(10px);
         }
-        
+
         .filter-btn:hover,
         .filter-btn.active {
             background: var(--prime-blue);
             border-color: var(--prime-blue);
         }
-        
+
         .btn-small {
             padding: 0.5rem 1rem;
             font-size: 0.9rem;
