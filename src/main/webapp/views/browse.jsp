@@ -17,7 +17,7 @@
         <div class="hero-section" style="height: 40vh; background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1517602302552-471fe67acf66?w=1600&auto=format&fit=crop');">
             <div class="hero-content">
                 <h1>Browse All Content</h1>
-                <p>Discover movies, TV shows, originals, and more</p>
+                <p>Pick a genre, or look through all of them</p>
                 <div class="filter-buttons mt-3">
                     <button class="filter-btn active" data-filter="all">All</button>
                     <c:forEach var="category" items="${categories}">
@@ -72,79 +72,12 @@
             </c:forEach>
         </div>
 
-        <!-- Browse by Genre -->
-        <section class="content-section">
-            <div class="section-header">
-                <h2 class="section-title">Browse by Genre</h2>
-            </div>
-            <div class="genre-grid">
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <i class="fas fa-fire"></i>
-                    <span>Action</span>
-                </a>
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                    <i class="fas fa-heart"></i>
-                    <span>Romance</span>
-                </a>
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                    <i class="fas fa-laugh"></i>
-                    <span>Comedy</span>
-                </a>
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                    <i class="fas fa-ghost"></i>
-                    <span>Horror</span>
-                </a>
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                    <i class="fas fa-rocket"></i>
-                    <span>Sci-Fi</span>
-                </a>
-                <a href="#" class="genre-card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);">
-                    <i class="fas fa-graduation-cap"></i>
-                    <span>Documentary</span>
-                </a>
-            </div>
-        </section>
     </main>
 
     <%@ include file="/partials/footer.jsp" %>
     
     <script src="assets/js/prime.js"></script>
     <style>
-        .genre-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-        
-        .genre-card {
-            height: 120px;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            text-decoration: none;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        
-        .genre-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-        
-        .genre-card i {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .genre-card span {
-            font-weight: bold;
-            font-size: 1.1rem;
-        }
-        
         .filter-buttons {
             display: flex;
             flex-wrap: wrap;
