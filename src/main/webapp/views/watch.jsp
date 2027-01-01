@@ -17,7 +17,7 @@
             <!-- Video Player -->
             <div class="video-player-container">
                 <video id="main-video-player" class="video-player" controls autoplay>
-                    <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                    <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
                     Your browser does not support the video tag.
                 </video>
                 <div class="player-controls">
