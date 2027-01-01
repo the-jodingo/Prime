@@ -929,7 +929,7 @@ a:hover {
 }
 
 /* Search Page */
-.search-container {
+.search-page {
     max-width: 1200px;
     margin: 100px auto 2rem;
     padding: 0 2rem;
@@ -1210,7 +1210,7 @@ a:hover {
 
     .watch-container,
     .profile-container,
-    .search-container {
+    .search-page {
         padding: 0 1rem;
     }
 

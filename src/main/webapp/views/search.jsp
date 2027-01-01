@@ -10,7 +10,7 @@
     <%@ include file="/partials/header.jsp" %>
 
     <main class="main-content">
-        <div class="search-container">
+        <div class="search-page">
             <!-- Search Header -->
             <div class="search-header">
                 <h1>
