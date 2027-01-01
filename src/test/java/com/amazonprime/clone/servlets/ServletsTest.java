@@ -73,4 +73,18 @@ public class ServletsTest {
         get(new WatchServlet(), Map.of());
         assertEquals("1", ((Map<?, ?>) attributes.get("video")).get("id"));
     }
+
+    @Test
+    public void everyHomeRowHasATitleAndAPicture() throws Exception {
+        get(new HomeServlet(), Map.of());
+        List<?> rows = (List<?>) attributes.get("categories");
+        assertEquals(6, rows.size());
+        for (Object row : rows) {
+            List<?> items = (List<?>) ((Map<?, ?>) row).get("items");
+            assertTrue("empty row", !items.isEmpty());
+            for (Object item : items) {
+                assertTrue(((Map<?, ?>) item).keySet().containsAll(List.of("title", "rating", "imageUrl")));
+            }
+        }
+    }
 }
