@@ -32,9 +32,8 @@ EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=60s --retries=3 \
   CMD ["curl", "-fsS", "-o", "/dev/null", "http://localhost:8080/home"]
 
-# Set environment variables
-ENV CATALINA_OPTS="-Xms512m -Xmx1024m -XX:+UseG1GC -Djava.security.egd=file:/dev/./urandom"
-ENV JAVA_OPTS="-Djava.awt.headless=true -Dfile.encoding=UTF-8"
+# Memory for Java
+ENV CATALINA_OPTS="-Xms512m -Xmx1024m -XX:+UseG1GC"
 
 # Start Tomcat
 CMD ["catalina.sh", "run"]
