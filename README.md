@@ -17,7 +17,6 @@ This is a learning project for practicing Java builds and deployment. It is not 
 - [Verify the deployment](#verify-the-deployment)
 - [Build with Jenkins](#build-with-jenkins)
 - [Troubleshooting](#troubleshooting)
-- [Known issues](#known-issues)
 
 ## What the app does
 
@@ -49,6 +48,7 @@ Prime/
 ├── Dockerfile                  Builds the WAR and runs it on Tomcat
 ├── Jenkinsfile                 Builds the WAR and the image, then checks every page
 ├── pom.xml                     Maven dependencies and build settings
+├── src/test/java/              Unit tests for the servlets
 └── src/main/
     ├── java/.../servlets/      One servlet per page
     ├── resources/movies.json   Sample data (not used by the app yet)
@@ -188,7 +188,3 @@ Every line should start with `200`.
 | `Cannot connect to the Docker daemon` | Docker isn't running | Start Docker Desktop, or the Docker service on Linux |
 | Works on the server but not from elsewhere | The port is blocked | Open it in the firewall or security group |
 | Images or icons are missing | The browser can't reach external sites | Check internet access and content blockers |
-
-## Known issues
-
-- **No unit tests:** the Jenkins pipeline only checks that every page loads completely.
