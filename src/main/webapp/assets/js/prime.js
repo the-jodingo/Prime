@@ -4,16 +4,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // Initialize components
     initHeaderScroll();
     initMobileMenu();
-    initCarousels();
     initVideoPlayer();
     initSearch();
-    initTooltips();
     
     // Add fade-in animation to all cards
     animateCards();
-    
-    // Update copyright year
-    updateCopyrightYear();
 });
 
 // Header scroll effect
@@ -75,44 +70,6 @@ function initMobileMenu() {
         if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
             mobileMenu.classList.remove('active');
             document.body.style.overflow = '';
-        }
-    });
-}
-
-// Carousel functionality
-function initCarousels() {
-    const carousels = document.querySelectorAll('.carousel');
-    
-    carousels.forEach(carousel => {
-        const container = carousel.querySelector('.carousel-container');
-        const prevBtn = carousel.querySelector('.carousel-prev');
-        const nextBtn = carousel.querySelector('.carousel-next');
-        
-        if (prevBtn && nextBtn) {
-            prevBtn.addEventListener('click', () => {
-                container.scrollBy({
-                    left: -container.clientWidth * 0.8,
-                    behavior: 'smooth'
-                });
-            });
-            
-            nextBtn.addEventListener('click', () => {
-                container.scrollBy({
-                    left: container.clientWidth * 0.8,
-                    behavior: 'smooth'
-                });
-            });
-        }
-        
-        // Auto-scroll for hero carousel
-        if (carousel.classList.contains('hero-carousel')) {
-            setInterval(() => {
-                if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
-                    container.scrollTo({ left: 0, behavior: 'smooth' });
-                } else {
-                    container.scrollBy({ left: container.clientWidth, behavior: 'smooth' });
-                }
-            }, 5000);
         }
     });
 }
@@ -264,33 +221,6 @@ function initSearch() {
     }
 }
 
-// Tooltips
-function initTooltips() {
-    const tooltipElements = document.querySelectorAll('[data-tooltip]');
-    
-    tooltipElements.forEach(element => {
-        element.addEventListener('mouseenter', (e) => {
-            const tooltip = document.createElement('div');
-            tooltip.className = 'tooltip';
-            tooltip.textContent = e.target.dataset.tooltip;
-            document.body.appendChild(tooltip);
-            
-            const rect = e.target.getBoundingClientRect();
-            tooltip.style.left = `${rect.left + rect.width / 2 - tooltip.offsetWidth / 2}px`;
-            tooltip.style.top = `${rect.top - tooltip.offsetHeight - 10}px`;
-            
-            e.target._tooltip = tooltip;
-        });
-        
-        element.addEventListener('mouseleave', (e) => {
-            if (e.target._tooltip) {
-                e.target._tooltip.remove();
-                delete e.target._tooltip;
-            }
-        });
-    });
-}
-
 // Animate cards on scroll
 function animateCards() {
     const cards = document.querySelectorAll('.content-card, .search-result-card, .watchlist-item');
@@ -307,16 +237,6 @@ function animateCards() {
     
     cards.forEach(card => {
         observer.observe(card);
-    });
-}
-
-// Update copyright year
-function updateCopyrightYear() {
-    const yearElements = document.querySelectorAll('.copyright-year');
-    const currentYear = new Date().getFullYear();
-    
-    yearElements.forEach(element => {
-        element.textContent = currentYear;
     });
 }
 
@@ -499,17 +419,3 @@ window.addEventListener('load', function() {
         }, 1000);
     }
 });
-
-// Export for module usage
-if (typeof module !== 'undefined' && module.exports) {
-    module.exports = {
-        initHeaderScroll,
-        initMobileMenu,
-        initCarousels,
-        initVideoPlayer,
-        initSearch,
-        initTooltips,
-        animateCards,
-        updateCopyrightYear
-    };
-}
