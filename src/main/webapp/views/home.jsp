@@ -84,19 +84,5 @@
     <%@ include file="/partials/footer.jsp" %>
     
     <script src="assets/js/prime.js"></script>
-    <script>
-        // Initialize carousels
-        document.addEventListener('DOMContentLoaded', function() {
-            const carousels = document.querySelectorAll('.carousel-container');
-            carousels.forEach(container => {
-                container.addEventListener('wheel', function(e) {
-                    if (e.deltaY !== 0) {
-                        e.preventDefault();
-                        this.scrollLeft += e.deltaY;
-                    }
-                });
-            });
-        });
-    </script>
 </body>
 </html>
