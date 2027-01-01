@@ -22,22 +22,22 @@
                         <div class="progress-bar"></div>
                     </div>
                     <div class="control-buttons">
-                        <button class="control-btn play-btn">
+                        <button class="control-btn play-btn" aria-label="Play">
                             <i class="fas fa-play"></i>
                         </button>
-                        <button class="control-btn pause-btn" style="display: none;">
+                        <button class="control-btn pause-btn" aria-label="Pause" style="display: none;">
                             <i class="fas fa-pause"></i>
                         </button>
                         <div class="volume-control">
-                            <button class="control-btn volume-btn">
+                            <button class="control-btn volume-btn" aria-label="Sound">
                                 <i class="fas fa-volume-up"></i>
                             </button>
-                            <input type="range" class="volume-slider" min="0" max="1" step="0.1" value="1">
+                            <input type="range" class="volume-slider" aria-label="Volume" min="0" max="1" step="0.1" value="1">
                         </div>
                         <div class="time-display">
                             <span class="current-time">0:00</span> / <span class="duration">0:00</span>
                         </div>
-                        <button class="control-btn fullscreen-btn">
+                        <button class="control-btn fullscreen-btn" aria-label="Full screen">
                             <i class="fas fa-expand"></i>
                         </button>
                     </div>
