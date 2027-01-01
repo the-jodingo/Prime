@@ -4,6 +4,8 @@ import javax.servlet.*;
 import javax.servlet.http.*;
 import javax.servlet.annotation.*;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 @WebServlet(name = "ProfileServlet", value = "/profile")
@@ -20,7 +22,8 @@ public class ProfileServlet extends HttpServlet {
         user.put("email", "kastro@example.com");
         user.put("plan", "Prime Video");
         user.put("planType", "Monthly");
-        user.put("nextBilling", "April 15, 2024");
+        user.put("nextBilling", LocalDate.now().plusMonths(1)
+                .format(DateTimeFormatter.ofPattern("MMMM d, yyyy", Locale.ENGLISH)));
         user.put("profiles", 3);
         user.put("watchlistItems", 42);
         user.put("continueWatching", 8);
